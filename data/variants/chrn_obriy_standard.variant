@@ -16,7 +16,7 @@
         }
     ],
     "modules": [
-        {"WS 007": "chrn_obriy_pd_module_ballistic"},
-        {"WS 008": "chrn_obriy_pd_module_ballistic"},
+        {"WS 007": "chrn_obriy_pd_module_standard"},
+        {"WS 008": "chrn_obriy_pd_module_standard"},
     ],
 }

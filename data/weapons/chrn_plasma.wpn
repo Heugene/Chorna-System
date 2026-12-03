@@ -1,7 +1,7 @@
 {
 	"id":"chrn_plasma",  # this id must match what's in the spreadsheet
 	"specClass":"projectile",
-	"type":"ENERGY",
+	"type":"HYBRID",
 	"size":"LARGE",
 	"turretSprite":"graphics/weapons/chrn_plasma_cannon_turret_base.png",
 	"turretGlowSprite":"graphics/weapons/chrn_plasma_cannon_turret_glow.png",

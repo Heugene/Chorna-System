@@ -113,6 +113,7 @@ And from now your journey continues...","3:ngcModChornaLLC_fleet2: Chorna LLC fr
 ngcModChornaLLC_fleet1,NewGameOptionSelected,"$option == ngcModChornaLLC_fleet1","NGCAddShip chrn_obriy_starter
 NGCAddCargo RESOURCES supplies 200
 NGCAddCargo RESOURCES fuel 165
+NGCAddCredits 20000
 FireAll ngcModChornaLLC_EndOption","You were testing a new midline flagship cruiser prototype called ""Obriy"" but got jumped by Hegemony task force, which didn't seem to like your new ship despite it not being colored in cyanish-blue. You barely managed to get away considering suboptimal test loadout. However, your ship has suffered heavy sustained damage from that encounter. Will you earn enough cash to bring it to its former glory?",,
 ngcModChornaLLC_fleet2,NewGameOptionSelected,"$option == ngcModChornaLLC_fleet2","NGCAddShip chrn_kramar_standard
 NGCAddCargo RESOURCES supplies 200
@@ -202,27 +203,41 @@ $personName's fleet assumes a combat formation. It looks like they thought you w
 ,,,,,,
 # BP_Production,,,,,,
 BP_CommHighlight,PopulateOptions,"$market.id == ""chorna_starforge_market""
-$global.daysSinceStart > 366
-!$global.BP_Aquired","SetOptionColor marketCommDir highlight",,,
+$faction.id == ""player""
+!$global.chrn_blockCommsAutoOpen
+!$global.BP_Aquired
+$global.daysSinceStart > 366","chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeBaseCommanderId true
+$global.chrn_blockCommsAutoOpen = true 1
+UpdateMemory
+OpenCommDirectory",,,
 BP_AcquireOption,PopulateOptions,"$market.id == ""chorna_starforge_market""
+$faction.id == ""player""
 $postId == ""baseCommander""
-$global.daysSinceStart > 366
-!$global.BP_Aquired",,"After a short moment, the comm link has been established. The Chorna Starforge commander looks somewhat proud of himself. You wonder why.
+$global.chrn_StarforgeReclaimed
+!$global.BP_Aquired
+$global.daysSinceStart > 366",,"Surprisingly, $heOrShe looks somewhat proud of $himOrHerself. You wonder why.
 
-""We have finished analysing combat data obtained during Obriy prototype combat tests and a later ambush. We are ready to present you our mass production blueprint for the Obriy-class heavy cruiser.""","BP_Acquire:""So the project is finished?""",
+""We have finished analysing combat data obtained during Obriy prototype combat tests and a later ambush. We are ready to present you our mass production blueprint for the Obriy-class heavy cruiser.""
+
+""Additionally, we have found a hidden compartment in our office that opened itself after sensing your faction-issued credentials. It appears that it contained blueprints of older Chorna LLC heritage.""","8:BP_Acquire:Ask about the blueprints.",
 BP_Acquire,DialogOptionSelected," $option == BP_Acquire","AddBlueprint ""chrn_obriy""
+AddBlueprint ""chrn_kramar""
 $global.BP_Aquired = true
+chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeBaseCommanderId false
 AddTextSmall ""The Obriy-class heavy cruiser blueprint is added to your inventory."" highlight
+AddTextSmall ""The Kramar-class combat freighter blueprint is added to your inventory."" highlight
 UpdateMemory
 ShowDefaultVisual
-EndConversation","""Yeah, pretty much. With this warship our faction might stand a chance against ongoing and future hostilities. Thanks for your sponsorship for the project.""",,
+EndConversation","You ask about additional details regarding the heritage of older Chorna LLC faction and recieve a positive output. ""So, the project is finished?..""
+
+""Yeah, pretty much. With these designs our faction might stand a chance against ongoing and future hostilities. Thanks for your sponsorship for the project.""",,
 "#END BP_Production",,,,,,
 ,,,,,,
 # StarforgeReclaim,,,,,,
 chrn_reclaimCommHighlight1,PopulateOptions,"$market.id == ""chorna_starforge_market""
 !$global.chrn_reclaim_StoryHeard
 !$global.chrn_StarforgeReclaimed
-!$global.chrn_blockCommsAutoOpen","chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeCommanderId true
+!$global.chrn_blockCommsAutoOpen","chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeStationCommanderId true
 $global.chrn_blockCommsAutoOpen = true 1
 UpdateMemory
 OpenCommDirectory",,,
@@ -254,14 +269,14 @@ chrn_reclaimStory5,DialogOptionSelected,"$option == chrn_reclaimStory5","AdjustR
 AddTextSmall ""You will have to wait around 2 months for the deal preparations to be made."" highlight
 $global.chrn_reclaim_StoryHeard = true
 $global.chrn_reclaim_DealInProgress = true 60
-chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeCommanderId false
+chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeStationCommanderId false
 ShowDefaultVisual
 EndConversation","""That's for sure. Baikal Daud is not an idiot. As for your request..."" - $HeOrShe takes a pause to tap something on their Tri-pad, then turns back to you: ""We need to make sure that you are on at least favorable terms with the Hegemony, before we can proceed. In the meantime, we will perform an audit to evaluate the price for you and make some other arrangements. This will take about two months. It was a pleasure. Burn bright, captain.""",,
 chrn_reclaimCommHighlight2,PopulateOptions,"$market.id == ""chorna_starforge_market""
 $global.chrn_reclaim_StoryHeard
 !$global.chrn_reclaim_DealInProgress
 !$global.chrn_StarforgeReclaimed
-!$global.chrn_blockCommsAutoOpen","chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeCommanderId true
+!$global.chrn_blockCommsAutoOpen","chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeStationCommanderId true
 $global.chrn_blockCommsAutoOpen = true 1
 UpdateMemory
 OpenCommDirectory",,,
@@ -304,7 +319,7 @@ unset $chrn_reclaimBaseIndPortion
 unset $chrn_reclaimBaseHegPortion
 unset $chrn_reclaimCalculatedHegPortion
 unset $chrn_reclaimTotalDealCost
-chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeCommanderId false
+chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeStationCommanderId false
 UpdateMemory
 AddTextSmall ""The Chorna starforge is now under your control"" highlight
 ShowDefaultVisual

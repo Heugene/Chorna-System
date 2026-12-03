@@ -8,7 +8,6 @@ import com.fs.starfarer.api.impl.campaign.ids.*;
 
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 
-import java.awt.*;
 import java.util.List;
 
 public class ChornaSystem_modPlugin extends BaseModPlugin {
@@ -38,7 +37,7 @@ public class ChornaSystem_modPlugin extends BaseModPlugin {
         if (startWithAColony) {
             CreateCatherine();
         }
-        SaveChornaStarForgeStationCommanderId();
+        SaveChornaStarForgeImportantPeopleIds();
     }
 
     /**
@@ -108,20 +107,20 @@ public class ChornaSystem_modPlugin extends BaseModPlugin {
 
         playerFaction.addKnownShip("hammerhead", true);
         playerFaction.addKnownShip("vigilance", true);
-        playerFaction.addKnownShip("valkyrie", true);
         playerFaction.addKnownShip("gemini", true);
         playerFaction.addKnownShip("falcon", true);
         playerFaction.addKnownShip("shrike", true);
-        playerFaction.addKnownShip("chrn_kramar", true);
-        playerFaction.addKnownShip("chrn_obriy", true);
     }
 
-    private void SaveChornaStarForgeStationCommanderId() {
+    private void SaveChornaStarForgeImportantPeopleIds() {
         MarketAPI chornaStarforgeMarket = Global.getSector().getEconomy().getMarket(chrnIds.chornaStarforgeMarketId);
         List<PersonAPI> people = chornaStarforgeMarket.getPeopleCopy();
         for (PersonAPI person : people) {
             if (person.getPostId().equals(Ranks.POST_STATION_COMMANDER)) {
-                sector.getMemoryWithoutUpdate().set("$chrn_starforgeCommanderId", person.getId());
+                sector.getMemoryWithoutUpdate().set("$chrn_starforgeStationCommanderId", person.getId());
+            }
+            if (person.getPostId().equals(Ranks.POST_BASE_COMMANDER)) {
+                sector.getMemoryWithoutUpdate().set("$chrn_starforgeBaseCommanderId", person.getId());
             }
         }
     }

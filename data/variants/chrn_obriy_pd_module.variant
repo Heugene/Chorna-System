@@ -1,18 +1,17 @@
 {
-    "displayName": "Energy",
+    "displayName": "Ballistic",
     "fluxCapacitors": 0,
     "fluxVents": 0,
     "goalVariant": false,
     "hullId": "chrn_obriy_pd_module",
     "hullMods": [],
     "quality": 0.0,
-    "variantId": "chrn_obriy_pd_module_energy",
+    "variantId": "chrn_obriy_pd_module_standard",
     "weaponGroups": [
         {
             "autofire": false,
             "mode": "ALTERNATING",
             "weapons": {
-                "WS 000": "heavyburst"
             }
         }
     ]

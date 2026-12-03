@@ -23,6 +23,9 @@
     ],
     "builtInWings": [],
     "builtInModules": null,
+    "builtInWeapons": {
+        "WS 000": "dualflak"
+    },
     "weaponSlots": [
         {
             "id": "WS 000",
