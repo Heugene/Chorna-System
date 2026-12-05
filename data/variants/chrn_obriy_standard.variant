@@ -1,17 +1,55 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 0,
-    "fluxVents": 0,
+    "fluxCapacitors": 27,
+    "fluxVents": 27,
     "goalVariant": true,
     "hullId": "chrn_obriy",
-    "hullMods": [],
-    "quality": 1.0,
+    "hullMods": [
+        "reinforcedhull",
+        "auxiliarythrusters",
+        "armoredweapons"
+    ],
+    "quality": 0.8999999999999999,
     "variantId": "chrn_obriy_standard",
     "weaponGroups": [
         {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
+                "WS 009": "hephag"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 000": "gorgonpod"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 006": "heavyac",
+                "WS 005": "heavyac",
+                "WS 004": "heavyac"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 003": "taclaser",
+                "WS 002": "taclaser",
+                "WS 001": "taclaser"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 011": "lrpdlaser",
+                "WS 010": "lrpdlaser"
             }
         }
     ],

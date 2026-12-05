@@ -1,0 +1,60 @@
+{
+    "displayName": "Elite",
+    "fluxCapacitors": 22,
+    "fluxVents": 22,
+    "goalVariant": true,
+    "hullId": "chrn_obriy",
+    "hullMods": [
+        "advancedoptics",
+        "auxiliarythrusters",
+        "reinforcedhull"
+    ],
+    "quality": 1.0,
+    "variantId": "chrn_obriy_elite",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 009": "mjolnir"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 000": "sabotpod"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 005": "phasebeam",
+                "WS 006": "phasebeam",
+                "WS 004": "phasebeam"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "taclaser",
+                "WS 003": "taclaser",
+                "WS 001": "taclaser"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 011": "lrpdlaser",
+                "WS 010": "lrpdlaser"
+            }
+        }
+    ],
+    "modules": [
+        {"WS 007": "chrn_obriy_pd_module_standard"},
+        {"WS 008": "chrn_obriy_pd_module_standard"},
+    ],
+}
