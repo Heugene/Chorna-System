@@ -12,14 +12,14 @@ $rel >= 0.80
 $global.threatind_Compensated
 !$chrn_hired",,,"chrn_TryToHireInfo:""Will you be my officer? I will pay generously.""",
 chrn_TryToHireInfo,DialogOptionSelected,"$option == chrn_TryToHireInfo","DoCanAffordCheck 200000.0 chrn_TryToHireConfirm true
-ShowSkills ""chrn_Catherine""","""Well, that is possible, considering your good standing with me and tons of unoccupied time here. I have a modified Medusa-class destroyer in my possession. Additionally, my skillset is quite amazing. I will require average monthly market pay for my qualifications and an extra one-time bonus of 200000 credits upon hiring. Sounds good?","chrn_TryToHireConfirm:Confirm.
+chrnShowOfficerSkills ""chrn_Catherine""","""Well, that is possible, considering your good standing with me and tons of unoccupied time here. I have a modified Medusa-class destroyer in my possession. Additionally, my skillset is quite amazing. I will require average monthly market pay for my qualifications and an extra one-time bonus of 200000 credits upon hiring. Sounds good?","chrn_TryToHireConfirm:Confirm.
 chrn_TryToHireAbort:Perhaps another time.",
 chrn_TryToHireConfirm,DialogOptionSelected,"$option == chrn_TryToHireConfirm
 $player.credits >= 200000
 ","AddText ""You cut the comm link after exchanging a few pleasantries.""
-AddOfficerCatherine
+chrnAddOfficerCatherine
 RemoveCommodity credits 200000
-AddCustomShip ""medusa_chrn""
+chrnAddShipOfVariantToPlayerFleet ""medusa_chrn""
 AddText ""Catherine has been added to your officer list""
 $chrn_hired = true
 UpdateMemory
@@ -62,22 +62,22 @@ chrn_afterThreatIndComp3: Choose 400000 credits + 3x Vigilance class frigate.
 chrn_afterThreatIndComp4: Choose 300000 credits + 1x Anubis class experimental cruiser.
 chrn_afterThreatIndComp5: Choose 500000 credits + 1000 Supplies + 200 Heavy machinery.",
 chrn_afterThreatIndComp1,DialogOptionSelected,"$option == chrn_afterThreatIndComp1","AddCredits 450000
-AddCustomShip ""phantom_Elite""","You chose the first option. $HeOrShe taps on their Tri-Pad with a look of resolve. Soon enough, you hear from your crew that reparations have been delivered.
+chrnAddShipOfVariantToPlayerFleet ""phantom_Elite""","You chose the first option. $HeOrShe taps on their Tri-Pad with a look of resolve. Soon enough, you hear from your crew that reparations have been delivered.
 
 $HeOrShe confirms. ""It's been a troublesome day, right, $playerSirOrMadam $playerLastName""? I will remain here as a Tri-Tachyon envoy in case of some other important matter. You can call me sometimes; I may have some job opportunities and special offers for you. ","chrn_afterThreatIndEnd:Continue",
 chrn_afterThreatIndComp2,DialogOptionSelected,"$option == chrn_afterThreatIndComp2","AddCredits 400000
-AddCustomShip ""tempest_Attack""
-AddCustomShip ""tempest_Attack""","You chose the second option. $HeOrShe taps on their Tri-Pad with a look of resolve. Soon enough, you hear from your crew that reparations have been delivered.
+chrnAddShipOfVariantToPlayerFleet ""tempest_Attack""
+chrnAddShipOfVariantToPlayerFleet ""tempest_Attack""","You chose the second option. $HeOrShe taps on their Tri-Pad with a look of resolve. Soon enough, you hear from your crew that reparations have been delivered.
 
 $HeOrShe confirms. ""It's been a troublesome day, right, $playerSirOrMadam $playerLastName""? I will remain here as a Tri-Tachyon envoy in case of some other important matter. You can call me sometimes; I may have some job opportunities and special offers for you. ","chrn_afterThreatIndEnd:Continue",
 chrn_afterThreatIndComp3,DialogOptionSelected,"$option == chrn_afterThreatIndComp3","AddCredits 400000
-AddCustomShip ""vigilance_Support2""
-AddCustomShip ""vigilance_Support2""
-AddCustomShip ""vigilance_Support2""","You chose the third option. $HeOrShe taps on their Tri-Pad with a look of resolve. Soon enough, you hear from your crew that reparations have been delivered.
+chrnAddShipOfVariantToPlayerFleet ""vigilance_Support2""
+chrnAddShipOfVariantToPlayerFleet ""vigilance_Support2""
+chrnAddShipOfVariantToPlayerFleet ""vigilance_Support2""","You chose the third option. $HeOrShe taps on their Tri-Pad with a look of resolve. Soon enough, you hear from your crew that reparations have been delivered.
 
 $HeOrShe confirms. ""It's been a troublesome day, right, $playerSirOrMadam $playerLastName""? I will remain here as a Tri-Tachyon envoy in case of some other important matter. You can call me sometimes; I may have some job opportunities and special offers for you. ","chrn_afterThreatIndEnd:Continue",
 chrn_afterThreatIndComp4,DialogOptionSelected,"$option == chrn_afterThreatIndComp4","AddCredits 300000
-AddCustomShip ""anubis_Standard""","You chose the fourth option. $HeOrShe taps on their Tri-Pad with a look of resolve. Soon enough, you hear from your crew that reparations have been delivered.
+chrnAddShipOfVariantToPlayerFleet ""anubis_Standard""","You chose the fourth option. $HeOrShe taps on their Tri-Pad with a look of resolve. Soon enough, you hear from your crew that reparations have been delivered.
 
 $HeOrShe confirms. ""It's been a troublesome day, right, $playerSirOrMadam $playerLastName""? I will remain here as a Tri-Tachyon envoy in case of some other important matter. You can call me sometimes; I may have some job opportunities and special offers for you. ","chrn_afterThreatIndEnd:Continue",
 chrn_afterThreatIndComp5,DialogOptionSelected,"$option == chrn_afterThreatIndComp5","AddCredits 500000
@@ -105,7 +105,7 @@ $ngcModChornaLLCSelected = true","You are the proud CEO of Chorna LLC—the fact
 The real question is, do you have the balls to defend your property and make your way up to the bright future no matter what happens? Good. Since you already have a colony, some mid- to late-game Colony Crisis events may take place very soon. Be sure to spend the time you have to build up your fleet and colony defenses.
 
 And from now your journey continues...","3:ngcModChornaLLC_fleet1: Chorna LLC damaged cruiser prototype (Unique Heavy Cruiser as a flagship)",
-ngcModChornaLLC_WithoutAColony,NewGameOptionSelected,"$option == ngcModChornaLLC_Without","SetStartWithoutAColony","Not so long ago, there was a proud faction — Chorna LLC. It was an independent faction that possessed a refinery and shipyard site in a nearby system. It was once bought by the Tri-Tachion corporation but was disappointed by its corporate culture and chose the path to regain its independence. The Chorna's assets were adopted by the Independents after its previous CEO was assassinated during a test flight of a new heavy cruiser prototype. Some rumours say that the incident involved the Hegemony task force, which didn't seem to like the new ship despite it not being coloured in cyanish-blue. There are speculations about Tri-Tachion bureaucrats getting their way out and provoking Hegemony to punish ungrateful asset holders in order to keep hold of corporate property.
+ngcModChornaLLC_WithoutAColony,NewGameOptionSelected,"$option == ngcModChornaLLC_Without","chrnSetStartWithoutAColony","Not so long ago, there was a proud faction — Chorna LLC. It was an independent faction that possessed a refinery and shipyard site in a nearby system. It was once bought by the Tri-Tachion corporation but was disappointed by its corporate culture and chose the path to regain its independence. The Chorna's assets were adopted by the Independents after its previous CEO was assassinated during a test flight of a new heavy cruiser prototype. Some rumours say that the incident involved the Hegemony task force, which didn't seem to like the new ship despite it not being coloured in cyanish-blue. There are speculations about Tri-Tachion bureaucrats getting their way out and provoking Hegemony to punish ungrateful asset holders in order to keep hold of corporate property.
 
 Despite Tri-Tachion's alleged efforts, the control of the Chorna Starforge as of now is after Independents. However, the corporates managed to colonise and claim one of the planets in the star system for themselves. You once were a humble merchant of Chorna LLC, and there is a cruiser-sized combat freighter of proprietary design left in your possession. It may be possible to make a deal with local officials to reclaim the lost assets somehow, or you can just find a new home elsewhere.
 
@@ -220,8 +220,8 @@ $global.daysSinceStart > 366",,"Surprisingly, $heOrShe looks somewhat proud of $
 ""We have finished analysing combat data obtained during Obriy prototype combat tests and a later ambush. We are ready to present you our mass production blueprint for the Obriy-class heavy cruiser.""
 
 ""Additionally, we have found a hidden compartment in our office that opened itself after sensing your faction-issued credentials. It appears that it contained blueprints of older Chorna LLC heritage.""","8:BP_Acquire:Ask about the blueprints.",
-BP_Acquire,DialogOptionSelected," $option == BP_Acquire","AddBlueprint ""chrn_obriy""
-AddBlueprint ""chrn_kramar""
+BP_Acquire,DialogOptionSelected," $option == BP_Acquire","chrnAddBlueprint ""chrn_obriy""
+chrnAddBlueprint ""chrn_kramar""
 $global.BP_Aquired = true
 chrnDisplayPersonsInterestInTalking chorna_starforge_market $global.chrn_starforgeBaseCommanderId false
 AddTextSmall ""The Obriy-class heavy cruiser blueprint is added to your inventory."" highlight
@@ -290,16 +290,16 @@ unset $chrn_reclaimCalculatedHegPortion
 unset $chrn_reclaimTotalDealCost
 chrnSetReclaimDealCost",,"chrn_reclaimDealProceed:""So how is the progress with the agreement on the Starforge?""",
 chrn_reclaimDealHegRejection,DialogOptionSelected,"$option == chrn_reclaimDealProceed
-!IsEnoughRepWithFaction hegemony 0.15
+!chrnIsEnoughRepWithFaction hegemony 0.15
 $faction.relValue >=0.25","AddTextSmall ""You need to be at least welcoming in the eyes of Independents and at least favorable for the Hegemony"" highlight","""As I said earlier, the Hegemony simply will not let us transfer the control over the station to you, if they are not confident in your credibility. Unfortunately, we cannot proceed unless you make yourself at least favorable.""",,
 chrn_reclaimDealIndRejection,DialogOptionSelected,"$option == chrn_reclaimDealProceed
-IsEnoughRepWithFaction hegemony 0.15
+chrnIsEnoughRepWithFaction hegemony 0.15
 $faction.relValue < 0.25","AddTextSmall ""You need to be at least welcoming in the eyes of Independents and at least favorable for the Hegemony"" highlight","""Well, you have raised your reputation with the Hegemony, but you have managed to worsen your standing with us. Fix this and come back later.""",,
 chrn_reclaimDealRejection,DialogOptionSelected,"$option == chrn_reclaimDealProceed
-!IsEnoughRepWithFaction hegemony 0.15
+!chrnIsEnoughRepWithFaction hegemony 0.15
 $faction.relValue < 0.25","AddTextSmall ""You need to be at least welcoming in the eyes of Independents and at least favorable for the Hegemony"" highlight","""To make this deal happen, you need to improve your standing with the Hegemony, as I said earlier, but this also applies to not falling in our eyes as well. Come back when you fix your reputation. ",,
 chrn_reclaimDealProceed,DialogOptionSelected,"$option == chrn_reclaimDealProceed
-IsEnoughRepWithFaction hegemony 0.15
+chrnIsEnoughRepWithFaction hegemony 0.15
 $faction.relValue >= 0.25","DoCanAffordCheck $global.chrn_reclaimTotalDealCost chrn_reclaimEnd true","""We have some good news for you: the deal terms are ready."" - $heOrShe says and proceeds to inform you about all the intricate details that you missed while smugglings, exploring or bounty hunting during your wait time.
 
 ""First of all, there is a base reward of $global.chrn_reclaimBaseIndPortion credits for us for keeping this place in good condition. The second part of your payment covers the risk insurance and goes to the Hegemony. You know, they are pretty cautious after that incident and they wouldn`t mind some extra income to cover some of their enormous military spending."" - $HeOrShe says and makes a brief pause, while drinking a glass of water.
@@ -312,7 +312,7 @@ chrn_reclaimDealPostpone,DialogOptionSelected,"$option == chrn_reclaimDealPostpo
 ShowDefaultVisual
 EndConversation","""Another time then. Burn bright, starfarer!""",,
 chrn_reclaimEnd,DialogOptionSelected,"$option == chrn_reclaimEnd
-","TransferMarket chorna_starforge player
+","chrnTransferMarket chorna_starforge player
 AddCredits -$global.chrn_reclaimTotalDealCost
 $global.chrn_StarforgeReclaimed = true
 unset $chrn_reclaimBaseIndPortion

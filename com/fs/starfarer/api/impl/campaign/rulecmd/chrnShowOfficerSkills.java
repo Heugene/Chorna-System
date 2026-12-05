@@ -5,13 +5,12 @@ import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
-import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc;
 
 import java.awt.*;
 import java.util.List;
 import java.util.Map;
-public class ShowSkills extends BaseCommandPlugin {
+public class chrnShowOfficerSkills extends BaseCommandPlugin {
 
     @Override
     public boolean execute(String ruleId,
@@ -20,8 +19,8 @@ public class ShowSkills extends BaseCommandPlugin {
                            Map<String, MemoryAPI> memoryMap) {
 
         if (dialog == null) return false;
-        String officerid = params.get(0).getString(memoryMap);
-        PersonAPI officer = Global.getSector().getImportantPeople().getPerson(officerid);
+        String officerId = params.get(0).getString(memoryMap);
+        PersonAPI officer = Global.getSector().getImportantPeople().getPerson(officerId);
 
         if (officer != null) {
             MutableCharacterStatsAPI stats = officer.getStats();
