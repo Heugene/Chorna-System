@@ -2,7 +2,6 @@
 	"portraits":{
 		
         "standard_female":[
-            "graphics/portraits/catherine.png",
         ],
     },
 },				
